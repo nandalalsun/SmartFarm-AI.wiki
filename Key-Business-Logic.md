@@ -1,5 +1,3 @@
-## 💡 Key Business Logic & Improvements
-
 This section details the core logic used to handle different business flows within the FarmSmart AI application.
 
 ### 1. Customer Segmentation (`customer_type`)
