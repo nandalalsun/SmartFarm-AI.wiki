@@ -24,51 +24,89 @@
 This diagram defines how your farm data is structured.
 
 ```mermaid
+---
+config:
+  layout: elk
+---
 erDiagram
     CUSTOMER ||--o{ SALE : "places"
     CUSTOMER ||--o{ CREDIT_LEDGER : "has history of"
-    PRODUCT ||--o{ SALE : "included in"
+    CUSTOMER ||--o{ PAYMENT_TRANSACTION : "makes"
+    
+    PRODUCT ||--o{ SALE_ITEM : "included in"
     PRODUCT ||--o{ PURCHASE : "restocked by"
-    SALE ||--|| BILL_IMAGE : "documented by"
-    SALE ||--o| CREDIT_LEDGER : "generates"
+    
+    SALE ||--|{ SALE_ITEM : "contains"
+    SALE ||--o{ PAYMENT_TRANSACTION : "paid via"
+    SALE ||--o| CREDIT_LEDGER : "generates debt"
+    SALE ||--o| BILL_IMAGE : "documented by"
     
     CUSTOMER {
         uuid id PK
         string name
         string phone
+        string address
+        string email
+        string customer_type "FARMER / BUTCHER / RETAIL"
+        decimal credit_limit
         decimal current_total_balance
+        timestamp registered_at
     }
 
     PRODUCT {
         uuid id PK
         string name
+        string category "FEED / MEDICINE / LIVE_CHICK / MEAT / EGGS"
         decimal cost_price
         decimal selling_price
+        string unit "KG / BAG / TRAY / PIECE"
         int current_stock
     }
 
     SALE {
         uuid id PK
         uuid customer_id FK
-        decimal total_amount
-        string payment_type "CASH/CREDIT"
+        decimal total_bill_amount
+        decimal initial_paid_amount
+        decimal remaining_balance
+        string payment_status "FULLY_PAID / PARTIAL / UNPAID"
+        string sale_channel "POS / WHATSAPP / FIELD"
         timestamp created_at
+    }
+
+    SALE_ITEM {
+        uuid id PK
+        uuid sale_id FK
+        uuid product_id FK
+        int quantity
+        decimal unit_price "Price at time of sale"
+        decimal line_total
+    }
+
+    PAYMENT_TRANSACTION {
+        uuid id PK
+        uuid sale_id FK
+        uuid customer_id FK
+        decimal amount_paid
+        string payment_method "CASH / CHECK / TRANSFER"
+        timestamp payment_date
     }
 
     CREDIT_LEDGER {
         uuid id PK
         uuid customer_id FK
-        uuid sale_id FK "Null if opening balance"
-        decimal credit_amount "Original debt"
-        decimal amount_paid "Total paid back so far"
-        decimal remaining_balance "Calculated field"
+        uuid sale_id FK
+        decimal original_debt
+        decimal current_balance
         timestamp due_date
-        string status "PAID/PARTIAL/OVERDUE"
+        string status "ACTIVE / CLEARED"
+        string remarks
     }
 
     PURCHASE {
         uuid id PK
         uuid product_id FK
+        string supplier_name
         int quantity
         decimal total_cost
         timestamp purchase_date
@@ -78,7 +116,8 @@ erDiagram
         uuid id PK
         uuid sale_id FK
         string s3_url
-        json extracted_data
+        json extracted_json "AI output stored here"
+        timestamp uploaded_at
     }
 ```
 
