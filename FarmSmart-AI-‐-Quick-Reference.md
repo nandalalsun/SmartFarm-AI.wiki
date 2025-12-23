@@ -118,4 +118,4 @@ Result: [{name: "Flu Vaccine", current_stock: 38, unit: "PIECE"}]
 
 For detailed documentation, see:
 - [Complete AI Architecture](https://github.com/nandalalsun/SmartFarm-AI/wiki/FarmSmart-AI-%E2%80%90-Architecture)
-- [README.md](./README.md) - Project overview with AI section
+- [README.md](https://github.com/nandalalsun/SmartFarm-AI/blob/main/README.md) - Project overview with AI section
