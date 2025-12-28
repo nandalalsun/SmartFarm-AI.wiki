@@ -14,7 +14,7 @@
 ## 2. Technical Stack
 *   **Frontend:** React.js (PWA) with Tailwind CSS.
 *   **Backend:** Java 21 with Spring Boot 3.x.
-*   **AI Integration:** LangChain4j + Ollama (running Llama 3.2 Vision & Llama 3 8B).
+*   **AI Integration:** LangChain4j + Gemini API (running in cloud).
 *   **Database:** PostgreSQL with **pgvector** extension.
 *   **Infrastructure:** AWS (Amplify for UI, EC2 G4dn for LLM, RDS for Data).
 
